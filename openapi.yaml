@@ -4,6 +4,9 @@ info:
   version: 1.0.0
   description: RTF manuell BFF — API för manuell kontroll av rätt till försäkring
 
+security:
+  - bearerAuth: []
+
 paths:
   /api/task/{handlaggningId}:
     get:
@@ -20,6 +23,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/GetTaskResponse"
         "400":
+          $ref: "#/components/responses/Error"
+        "401":
           $ref: "#/components/responses/Error"
         "403":
           $ref: "#/components/responses/Error"
@@ -47,6 +52,8 @@ paths:
         "204":
           description: Ersättningar sparade och uppgiften slutförd
         "400":
+          $ref: "#/components/responses/Error"
+        "401":
           $ref: "#/components/responses/Error"
         "403":
           $ref: "#/components/responses/Error"
@@ -76,6 +83,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/GetUppgiftsbeskrivningResponse"
+        "401":
+          $ref: "#/components/responses/Error"
         "403":
           $ref: "#/components/responses/Error"
         "500":
@@ -84,6 +93,12 @@ paths:
           $ref: "#/components/responses/Error"
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token från portalen, skickas vidare som Authorization-header
+
   parameters:
     HandlaggningId:
       name: handlaggningId
