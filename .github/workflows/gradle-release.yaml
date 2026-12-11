@@ -5,3 +5,60 @@ on: [workflow_dispatch]
 jobs:
   call-workflow:
     uses: Forsakringskassan/.github/.github/workflows/bundle-gradle-release.yaml@1c8b290ebd7bd260f75ccca9841cf9372221e231 # main
+
+  # Efter Java-delen: lägger npm-paketet som FK:s plugin genererar på GitHub Releasen,
+  # bredvid maven-staging.tar.gz. FE:n installerar det från releasens URL.
+  npm-release-asset:
+    needs: call-workflow
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # gh release upload
+      packages: read  # FK:s Gradle-plugin från Forsakringskassan/repository
+    env:
+      HUSKY: 0
+    steps:
+      # Versionen som Java-delen just släppte
+      - name: Fetch Maven staging
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: maven-staging
+          path: ${{ runner.temp }}/maven-staging
+
+      - name: Read version
+        run: echo "TAG=$(cat "$RUNNER_TEMP/maven-staging/release-version.txt")" >> "$GITHUB_ENV"
+
+      - name: Checkout release tag
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          java-version: '25'
+          distribution: 'zulu'
+          cache: 'gradle'
+
+      # Bara Gradle-steget får token, inte npm install
+      - name: Add NPM files from Gradle
+        run: ./gradlew processResources
+        env:
+          ORG_GRADLE_PROJECT_GITHUB_ACTOR: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.x
+
+      - name: Build and pack
+        run: |
+          npm install
+          npm run build
+          npm pack
+
+      - name: Upload to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" ./*.tgz --clobber -R "$GITHUB_REPOSITORY"
