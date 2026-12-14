@@ -25,7 +25,10 @@ jobs:
           path: ${{ runner.temp }}/maven-staging
 
       - name: Read version
-        run: echo "TAG=$(cat "$RUNNER_TEMP/maven-staging/release-version.txt")" >> "$GITHUB_ENV"
+        run: |
+          TAG="$(cat "$RUNNER_TEMP/maven-staging/release-version.txt")"
+          [ -n "$TAG" ] || { echo "::error::release-version.txt är tom"; exit 1; }
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Checkout release tag
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
