@@ -1,3 +1,19 @@
+## 0.2.0 (2026-12-14)
+
+### Features
+
+-  lägg npm-paketet på GitHub Releasen efter Java-delen så att FE:n kan bero på en färdig artefakt (FKPOC-1583) ([abec2](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/abec27eab3fc518) julolsso)  
+-  lägg npm-paketet på GitHub Releasen så att FE:n kan bero på en färdig artefakt (FKPOC-1583) ([3aa1b](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/3aa1b1cc1f3fd08) julolsso)  
+-  lägg till 401-svar och bearerAuth i specen (FKPOC-1502) ([93dc1](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/93dc138b75844ab) julolsso)  
+
+### Bug Fixes
+
+-  stoppa releasejobbet om versionen saknas i release-version.txt (FKPOC-1583) ([59143](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/591431b67f61f55) julolsso)  
+-  **deps**  update jackson monorepo ([de93a](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/de93a87e06e6021) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([a16c2](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/a16c24f19b4f83a) renovate[bot])  
 # rimfrost-regel-rtf-manuell-bff-openapi changelog
 
 Changelog of rimfrost-regel-rtf-manuell-bff-openapi.
