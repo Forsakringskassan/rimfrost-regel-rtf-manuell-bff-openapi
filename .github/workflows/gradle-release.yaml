@@ -45,7 +45,7 @@ jobs:
 
       # Bara Gradle-steget får token, inte npm install
       - name: Add NPM files from Gradle
-        run: ./gradlew processResources
+        run: ./gradlew processResources generateTypescriptFetch
         env:
           ORG_GRADLE_PROJECT_GITHUB_ACTOR: ${{ github.actor }}
           ORG_GRADLE_PROJECT_GITHUB_TOKEN: ${{ github.token }}
@@ -57,6 +57,8 @@ jobs:
 
       - name: Build and pack
         run: |
+          # TS-klienten genererades av Gradle ovan, så FK:s steg ska inte skriva över den
+          npm pkg set "scripts.generate:typescript-fetch=echo typescript-fetch genereras av Gradle"
           npm install
           npm run build
           npm pack

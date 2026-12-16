@@ -49,3 +49,15 @@ project("rimfrost-regel-rtf-manuell-bff-openapi-jaxrs-spec",{
 		compileOnly 'com.fasterxml.jackson.core:jackson-core:2.23.0'
 	}
 })
+
+// The npm package's TypeScript client, generated with this build's openapi-generator instead of the
+// older one inside FK's npm package (7.14.0 generates oneOf models that don't compile).
+// Same generator, template and options as FK's generate:typescript-fetch script.
+tasks.register("generateTypescriptFetch", org.openapitools.generator.gradle.plugin.tasks.GenerateTask) {
+	dependsOn "applyNpmFiles"
+	generatorName.set("typescript-fetch")
+	inputSpec.set("$rootDir/openapi.yaml")
+	outputDir.set("$rootDir/typescript-fetch")
+	templateDir.set("$rootDir/template/typescript-fetch")
+	additionalProperties.set([supportsES6: "true", typescriptThreePlus: "true"])
+}
