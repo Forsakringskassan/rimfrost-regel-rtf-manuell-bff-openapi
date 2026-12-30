@@ -1,3 +1,15 @@
+## 0.2.1 (2026-12-30)
+
+### Bug Fixes
+
+-  generera npm-paketets TypeScript-klient med Gradle i stället för FK:s äldre generator (FKPOC-1583) ([3ad5f](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/3ad5fbbf82f95eb) julolsso)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([9236c](https://github.com/Forsakringskassan/rimfrost-regel-rtf-manuell-bff-openapi/commit/9236c278c0ae100) renovate[bot])  
+### Other changes
+
+
 ## 0.2.0 (2026-12-14)
 
 ### Features
